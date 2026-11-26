@@ -13,9 +13,9 @@ class chatbook:
                            4. Press 4 to message a friend
                            5. Press any other key to exit""")
         if user_input == "1":
-            pass
+            self.signup()
         elif user_input == "2":
-            pass
+            self.signin()
         elif user_input == "3":
             pass
         elif user_input == "4":
@@ -23,6 +23,42 @@ class chatbook:
         else:
             exit()
 
+    def signup(self):
+        email = input("Enter your email: ")
+        password = input("Enter your password: ")
+        self.username = email
+        self.password = password
+        print('You have successfully signed up')
+        print("\n")
+        self.menu()
+
+
+    def signin(self):
+        if self.username == "" or self.password == "":
+            print("You need to signup first by pressing 1")
+            self.menu()
+        else:
+            email = input("Enter your email: ")
+            password = input("Enter your password: ")
+            if self.username == email and self.password == password:
+                print("You have successfully signed in")
+                self.loggedin = True
+            else:
+                print("Invalid email or password")
+            print("\n")
+            self.menu()
+
+
+
+
+
+
+
 obj = chatbook()
+
+
+
+
+
 
                            
